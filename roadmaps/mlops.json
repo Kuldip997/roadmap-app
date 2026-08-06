@@ -1,0 +1,951 @@
+{
+  "id": "mlops",
+  "title": "MLOps Roadmap 2025+",
+  "description": "A comprehensive learning path for Machine Learning Operations. Covers ML foundations, data engineering, experiment tracking, model training, deployment, monitoring, and LLMOps.",
+  "version": "1.0.0",
+  "stages": [
+    {
+      "id": "mlops-stage-1",
+      "title": "ML Foundations",
+      "order": 1,
+      "difficulty": "beginner",
+      "description": "Build the foundational skills in Python, machine learning, and deep learning that underpin all MLOps work.",
+      "topics": [
+        {
+          "id": "mlops-python-ml",
+          "title": "Python for ML",
+          "description": "Master the Python data science stack: NumPy for numerical computing, Pandas for data manipulation, and Matplotlib/Seaborn for visualization.",
+          "type": "core",
+          "difficulty": "beginner",
+          "estimatedHours": 40,
+          "prerequisites": [],
+          "children": [],
+          "nextTopics": ["mlops-ml-fundamentals"],
+          "relatedTopics": ["devops-python"],
+          "learningObjectives": [
+            "Use NumPy for array operations and linear algebra",
+            "Manipulate datasets with Pandas DataFrames",
+            "Create publication-quality visualizations",
+            "Handle missing data and feature transformations",
+            "Use Jupyter notebooks for exploration"
+          ],
+          "skills": ["Python", "NumPy", "Pandas", "Matplotlib", "Jupyter"],
+          "projects": [
+            {
+              "title": "Exploratory Data Analysis",
+              "description": "Perform EDA on a real-world dataset: clean the data, compute statistics, create visualizations, and document findings in a Jupyter notebook.",
+              "difficulty": "beginner"
+            }
+          ],
+          "resources": [
+            { "title": "NumPy Documentation", "url": "https://numpy.org/doc/", "type": "documentation" },
+            { "title": "Pandas Documentation", "url": "https://pandas.pydata.org/docs/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "mlops-ml-fundamentals",
+          "title": "Machine Learning Fundamentals",
+          "description": "Understand core ML concepts: supervised and unsupervised learning, model evaluation, cross-validation, bias-variance tradeoff, and feature engineering.",
+          "type": "core",
+          "difficulty": "beginner",
+          "estimatedHours": 50,
+          "prerequisites": ["mlops-python-ml"],
+          "children": [],
+          "nextTopics": ["mlops-deep-learning"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Implement classification and regression models",
+            "Evaluate models with precision, recall, F1, AUC",
+            "Apply cross-validation and hyperparameter tuning",
+            "Understand bias-variance tradeoff",
+            "Perform feature selection and engineering"
+          ],
+          "skills": ["Scikit-learn", "Classification", "Regression", "Feature Engineering", "Model Evaluation"],
+          "projects": [
+            {
+              "title": "End-to-End ML Pipeline",
+              "description": "Build a complete ML pipeline: data loading, preprocessing, feature engineering, model training, evaluation, and prediction on a tabular dataset.",
+              "difficulty": "beginner"
+            }
+          ],
+          "resources": [
+            { "title": "Scikit-learn Documentation", "url": "https://scikit-learn.org/stable/documentation.html", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "mlops-deep-learning",
+          "title": "Deep Learning Basics",
+          "description": "Learn neural network fundamentals with PyTorch: forward/backward propagation, CNNs for vision, RNNs for sequences, and transfer learning.",
+          "type": "core",
+          "difficulty": "beginner",
+          "estimatedHours": 60,
+          "prerequisites": ["mlops-ml-fundamentals"],
+          "children": [],
+          "nextTopics": ["mlops-data-pipelines"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Build neural networks with PyTorch",
+            "Train CNNs for image classification",
+            "Understand RNNs and sequence modeling",
+            "Apply transfer learning with pre-trained models",
+            "Use GPU acceleration for training"
+          ],
+          "skills": ["PyTorch", "CNNs", "RNNs", "Transfer Learning", "GPU Training"],
+          "projects": [
+            {
+              "title": "Image Classifier",
+              "description": "Train a CNN on CIFAR-10, apply data augmentation and transfer learning with a pre-trained ResNet, and deploy as a simple web app.",
+              "difficulty": "beginner"
+            }
+          ],
+          "resources": [
+            { "title": "PyTorch Documentation", "url": "https://pytorch.org/docs/stable/", "type": "documentation" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mlops-stage-2",
+      "title": "Data Engineering",
+      "order": 2,
+      "difficulty": "intermediate",
+      "description": "Build reliable data pipelines, manage data quality, and implement feature stores for production ML systems.",
+      "topics": [
+        {
+          "id": "mlops-data-pipelines",
+          "title": "Data Pipelines",
+          "description": "Build automated, reliable data pipelines that extract, transform, and load data for ML training and inference. Learn orchestration tools like Airflow and Prefect.",
+          "type": "core",
+          "difficulty": "intermediate",
+          "estimatedHours": 30,
+          "prerequisites": ["mlops-python-ml"],
+          "children": ["mlops-airflow", "mlops-prefect"],
+          "nextTopics": ["mlops-data-quality"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Design ETL/ELT pipelines for ML",
+            "Handle batch and streaming data",
+            "Implement data validation and quality checks",
+            "Schedule and monitor pipeline runs"
+          ],
+          "skills": ["ETL", "Data Pipelines", "Data Processing", "Scheduling"],
+          "projects": [],
+          "resources": []
+        },
+        {
+          "id": "mlops-airflow",
+          "title": "Apache Airflow",
+          "description": "Airflow is the most widely used workflow orchestration tool. Define DAGs (directed acyclic graphs) in Python to schedule and monitor complex data and ML pipelines.",
+          "type": "tool",
+          "difficulty": "intermediate",
+          "estimatedHours": 25,
+          "prerequisites": ["mlops-data-pipelines"],
+          "children": [],
+          "nextTopics": ["mlops-data-quality"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Write Airflow DAGs in Python",
+            "Use operators, sensors, and hooks",
+            "Configure connections and variables",
+            "Monitor DAG runs and task failures",
+            "Deploy Airflow on Kubernetes"
+          ],
+          "skills": ["Apache Airflow", "DAGs", "Workflow Orchestration"],
+          "projects": [
+            {
+              "title": "ML Data Pipeline",
+              "description": "Build an Airflow DAG that ingests data from an API, validates quality, transforms features, and stores results in a feature store.",
+              "difficulty": "intermediate"
+            }
+          ],
+          "resources": [
+            { "title": "Apache Airflow Documentation", "url": "https://airflow.apache.org/docs/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "mlops-prefect",
+          "title": "Prefect",
+          "description": "Prefect is a modern workflow orchestration tool with a Pythonic API. It offers automatic retries, caching, and a beautiful dashboard for monitoring pipelines.",
+          "type": "tool",
+          "difficulty": "intermediate",
+          "estimatedHours": 15,
+          "prerequisites": ["mlops-data-pipelines"],
+          "children": [],
+          "nextTopics": ["mlops-data-quality"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Write Prefect flows and tasks",
+            "Use decorators for workflow definition",
+            "Configure retries and caching",
+            "Monitor flows in Prefect Cloud"
+          ],
+          "skills": ["Prefect", "Python Workflows", "Flow Orchestration"],
+          "projects": [],
+          "resources": [
+            { "title": "Prefect Documentation", "url": "https://docs.prefect.io/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "mlops-data-quality",
+          "title": "Data Quality",
+          "description": "Ensure the data feeding your ML models is correct, complete, and consistent. Use tools like Great Expectations and Soda to automate data validation.",
+          "type": "learning",
+          "difficulty": "intermediate",
+          "estimatedHours": 15,
+          "prerequisites": ["mlops-data-pipelines"],
+          "children": [],
+          "nextTopics": ["mlops-feast"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Define data quality expectations and rules",
+            "Automate data validation in pipelines",
+            "Detect schema changes and data anomalies",
+            "Build data quality dashboards"
+          ],
+          "skills": ["Great Expectations", "Soda", "Data Validation", "Data Quality"],
+          "projects": [],
+          "resources": []
+        },
+        {
+          "id": "mlops-feast",
+          "title": "Feature Store (Feast)",
+          "description": "Feast is an open-source feature store that manages, serves, and discovers ML features. Ensure consistency between training and serving with a single source of truth.",
+          "type": "tool",
+          "difficulty": "intermediate",
+          "estimatedHours": 20,
+          "prerequisites": ["mlops-data-quality"],
+          "children": [],
+          "nextTopics": ["mlops-mlflow"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Define feature views and entities",
+            "Materialize features for online serving",
+            "Use feature retrieval for training datasets",
+            "Implement point-in-time joins",
+            "Deploy Feast in production"
+          ],
+          "skills": ["Feast", "Feature Store", "Feature Engineering", "Online Serving"],
+          "projects": [
+            {
+              "title": "Feature Store Implementation",
+              "description": "Set up Feast to manage features for a recommendation system: define feature views, materialize to online store, and serve features for real-time inference.",
+              "difficulty": "intermediate"
+            }
+          ],
+          "resources": [
+            { "title": "Feast Documentation", "url": "https://docs.feast.dev/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "mlops-data-storage",
+          "title": "Data Storage & Lakes",
+          "description": "Understand storage options for ML: SQL databases for structured data, object storage (S3/GCS) for unstructured data, and data lake architectures.",
+          "type": "learning",
+          "difficulty": "intermediate",
+          "estimatedHours": 15,
+          "prerequisites": ["mlops-python-ml"],
+          "children": [],
+          "nextTopics": ["mlops-data-pipelines"],
+          "relatedTopics": ["devops-cloud-fundamentals"],
+          "learningObjectives": [
+            "Choose appropriate storage for different data types",
+            "Work with object storage (S3, GCS, ADLS)",
+            "Design data lake architectures",
+            "Implement data partitioning and cataloging"
+          ],
+          "skills": ["SQL", "Object Storage", "Data Lakes", "Data Catalogs"],
+          "projects": [],
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "mlops-stage-3",
+      "title": "Experiment Management",
+      "order": 3,
+      "difficulty": "intermediate",
+      "description": "Track experiments, version data and models, tune hyperparameters, and ensure ML workflows are reproducible.",
+      "topics": [
+        {
+          "id": "mlops-mlflow",
+          "title": "MLflow",
+          "description": "MLflow is the industry standard for experiment tracking and model management. Log parameters, metrics, and artifacts. Use the Model Registry to manage model lifecycle.",
+          "type": "core",
+          "difficulty": "intermediate",
+          "estimatedHours": 25,
+          "prerequisites": ["mlops-ml-fundamentals"],
+          "children": [],
+          "nextTopics": ["mlops-wandb", "mlops-dvc"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Track experiments with MLflow Tracking",
+            "Log parameters, metrics, and artifacts",
+            "Use MLflow Model Registry for lifecycle management",
+            "Compare experiments and select best models",
+            "Deploy models with MLflow Models"
+          ],
+          "skills": ["MLflow", "Experiment Tracking", "Model Registry", "ML Lifecycle"],
+          "projects": [
+            {
+              "title": "Experiment Tracking System",
+              "description": "Train multiple model variants, log all experiments to MLflow, compare results, register the best model, and transition it to production stage.",
+              "difficulty": "intermediate"
+            }
+          ],
+          "resources": [
+            { "title": "MLflow Documentation", "url": "https://mlflow.org/docs/latest/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "mlops-wandb",
+          "title": "Weights & Biases",
+          "description": "W&B provides beautiful experiment tracking, hyperparameter sweeps, and model visualization. Popular in research and industry for deep learning projects.",
+          "type": "tool",
+          "difficulty": "intermediate",
+          "estimatedHours": 15,
+          "prerequisites": ["mlops-ml-fundamentals"],
+          "children": [],
+          "nextTopics": ["mlops-hyperparameter-tuning"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Log experiments with wandb.init() and wandb.log()",
+            "Create custom dashboards and reports",
+            "Run hyperparameter sweeps",
+            "Use Artifacts for dataset and model versioning"
+          ],
+          "skills": ["Weights & Biases", "Experiment Visualization", "Sweeps"],
+          "projects": [],
+          "resources": [
+            { "title": "W&B Documentation", "url": "https://docs.wandb.ai/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "mlops-dvc",
+          "title": "DVC (Data Version Control)",
+          "description": "DVC extends Git for ML by versioning large datasets and model files. Track data lineage, create reproducible ML pipelines, and share data via remote storage.",
+          "type": "tool",
+          "difficulty": "intermediate",
+          "estimatedHours": 15,
+          "prerequisites": ["mlops-mlflow"],
+          "children": [],
+          "nextTopics": ["mlops-hyperparameter-tuning"],
+          "relatedTopics": ["devops-git"],
+          "learningObjectives": [
+            "Initialize DVC in a Git repository",
+            "Track large datasets and model files",
+            "Create reproducible ML pipelines with dvc.yaml",
+            "Push and pull data from remote storage (S3, GCS)"
+          ],
+          "skills": ["DVC", "Data Versioning", "ML Pipelines", "Reproducibility"],
+          "projects": [],
+          "resources": [
+            { "title": "DVC Documentation", "url": "https://dvc.org/doc", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "mlops-hyperparameter-tuning",
+          "title": "Hyperparameter Tuning",
+          "description": "Systematically find optimal model hyperparameters using Optuna, Ray Tune, or W&B Sweeps. Go beyond grid search with Bayesian optimization.",
+          "type": "learning",
+          "difficulty": "intermediate",
+          "estimatedHours": 15,
+          "prerequisites": ["mlops-ml-fundamentals"],
+          "children": [],
+          "nextTopics": ["mlops-distributed-training"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Use Optuna for Bayesian optimization",
+            "Run distributed hyperparameter sweeps with Ray Tune",
+            "Implement early stopping and pruning",
+            "Log tuning results to MLflow or W&B"
+          ],
+          "skills": ["Optuna", "Ray Tune", "Bayesian Optimization", "HPO"],
+          "projects": [],
+          "resources": []
+        },
+        {
+          "id": "mlops-note-reproducibility",
+          "title": "Reproducibility is Non-Negotiable",
+          "description": "Every ML experiment must be reproducible. Pin random seeds, version your data (DVC), track experiments (MLflow), containerize environments (Docker), and document everything.",
+          "type": "note",
+          "difficulty": "intermediate",
+          "estimatedHours": 2,
+          "prerequisites": [],
+          "children": [],
+          "nextTopics": [],
+          "relatedTopics": [],
+          "learningObjectives": [],
+          "skills": [],
+          "projects": [],
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "mlops-stage-4",
+      "title": "Training at Scale",
+      "order": 4,
+      "difficulty": "advanced",
+      "description": "Scale model training beyond a single machine with distributed training, GPU infrastructure, and cloud ML platforms.",
+      "topics": [
+        {
+          "id": "mlops-distributed-training",
+          "title": "Distributed Training",
+          "description": "Train models across multiple GPUs and machines using Ray, Horovod, or PyTorch Distributed. Essential for large models and datasets.",
+          "type": "core",
+          "difficulty": "advanced",
+          "estimatedHours": 30,
+          "prerequisites": ["mlops-deep-learning"],
+          "children": [],
+          "nextTopics": ["mlops-gpu-infrastructure"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Implement data parallelism with PyTorch DDP",
+            "Use Ray for distributed training orchestration",
+            "Configure multi-GPU and multi-node setups",
+            "Handle gradient synchronization and communication"
+          ],
+          "skills": ["Ray", "Distributed Training", "PyTorch DDP", "Multi-GPU"],
+          "projects": [
+            {
+              "title": "Distributed Model Training",
+              "description": "Take a single-GPU training script and scale it to multiple GPUs using PyTorch DDP, then distribute across nodes with Ray.",
+              "difficulty": "advanced"
+            }
+          ],
+          "resources": [
+            { "title": "Ray Documentation", "url": "https://docs.ray.io/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "mlops-gpu-infrastructure",
+          "title": "GPU/TPU Infrastructure",
+          "description": "Provision and manage GPU infrastructure for ML workloads. Use cloud GPU instances, NVIDIA CUDA, and container runtimes for accelerated computing.",
+          "type": "learning",
+          "difficulty": "advanced",
+          "estimatedHours": 20,
+          "prerequisites": ["mlops-distributed-training"],
+          "children": [],
+          "nextTopics": ["mlops-cloud-ml"],
+          "relatedTopics": ["devops-cloud-fundamentals"],
+          "learningObjectives": [
+            "Provision GPU instances on cloud platforms",
+            "Configure NVIDIA CUDA and cuDNN",
+            "Use nvidia-docker for GPU containers",
+            "Optimize GPU memory and utilization",
+            "Implement spot instances for cost savings"
+          ],
+          "skills": ["NVIDIA CUDA", "GPU Management", "Cloud GPU", "Cost Optimization"],
+          "projects": [],
+          "resources": [
+            { "title": "NVIDIA CUDA Documentation", "url": "https://docs.nvidia.com/cuda/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "mlops-cloud-ml",
+          "title": "Cloud ML Platforms",
+          "description": "Leverage managed ML platforms: AWS SageMaker, GCP Vertex AI, or Azure ML. Get training, deployment, and monitoring without managing infrastructure.",
+          "type": "learning",
+          "difficulty": "advanced",
+          "estimatedHours": 30,
+          "prerequisites": ["mlops-distributed-training"],
+          "children": [],
+          "nextTopics": ["mlops-model-serving"],
+          "relatedTopics": ["devops-cloud-fundamentals"],
+          "learningObjectives": [
+            "Train models on managed platforms",
+            "Use built-in algorithms and custom containers",
+            "Configure auto-scaling endpoints",
+            "Compare cost-performance across platforms"
+          ],
+          "skills": ["SageMaker", "Vertex AI", "Azure ML", "Managed ML"],
+          "projects": [],
+          "resources": []
+        },
+        {
+          "id": "mlops-automl",
+          "title": "AutoML",
+          "description": "Automate model selection and feature engineering. Use AutoML tools to find good baseline models quickly before investing in manual optimization.",
+          "type": "optional",
+          "difficulty": "intermediate",
+          "estimatedHours": 10,
+          "prerequisites": ["mlops-ml-fundamentals"],
+          "children": [],
+          "nextTopics": [],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Use Auto-sklearn for automated model selection",
+            "Apply H2O AutoML for rapid prototyping",
+            "Understand neural architecture search (NAS) concepts"
+          ],
+          "skills": ["AutoML", "Auto-sklearn", "H2O"],
+          "projects": [],
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "mlops-stage-5",
+      "title": "Model Deployment",
+      "order": 5,
+      "difficulty": "advanced",
+      "description": "Deploy ML models to production with APIs, containers, Kubernetes, and specialized serving infrastructure.",
+      "topics": [
+        {
+          "id": "mlops-model-serving",
+          "title": "Model Serving APIs",
+          "description": "Serve ML models as REST or gRPC APIs using FastAPI, Flask, or specialized serving frameworks. Handle batching, concurrency, and request validation.",
+          "type": "core",
+          "difficulty": "advanced",
+          "estimatedHours": 25,
+          "prerequisites": ["mlops-ml-fundamentals", "mlops-mlflow"],
+          "children": ["mlops-triton"],
+          "nextTopics": ["mlops-docker-ml"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Build model serving APIs with FastAPI",
+            "Implement request validation and error handling",
+            "Add batching for inference optimization",
+            "Load models from MLflow Model Registry",
+            "Implement A/B testing for model versions"
+          ],
+          "skills": ["FastAPI", "REST APIs", "Model Serving", "gRPC"],
+          "projects": [
+            {
+              "title": "Production Model API",
+              "description": "Deploy a trained model as a FastAPI service with health checks, input validation, batch inference, and A/B testing between model versions.",
+              "difficulty": "advanced"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "id": "mlops-triton",
+          "title": "NVIDIA Triton Inference Server",
+          "description": "Triton is NVIDIA's high-performance inference server supporting TensorFlow, PyTorch, ONNX, and more. Optimized for GPU inference at scale.",
+          "type": "tool",
+          "difficulty": "advanced",
+          "estimatedHours": 20,
+          "prerequisites": ["mlops-model-serving"],
+          "children": [],
+          "nextTopics": ["mlops-docker-ml"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Deploy models on Triton Inference Server",
+            "Configure model repositories",
+            "Implement dynamic batching",
+            "Use model ensembles and pipelines"
+          ],
+          "skills": ["Triton", "GPU Inference", "Model Optimization"],
+          "projects": [],
+          "resources": [
+            { "title": "Triton Documentation", "url": "https://docs.nvidia.com/deeplearning/triton-inference-server/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "mlops-docker-ml",
+          "title": "Containerized ML Deployment",
+          "description": "Package ML models with their dependencies in Docker containers for reproducible, portable deployment across any infrastructure.",
+          "type": "learning",
+          "difficulty": "advanced",
+          "estimatedHours": 15,
+          "prerequisites": ["mlops-model-serving"],
+          "children": [],
+          "nextTopics": ["mlops-kubeflow"],
+          "relatedTopics": ["devops-docker"],
+          "learningObjectives": [
+            "Write Dockerfiles for ML model serving",
+            "Handle large model files in containers",
+            "Optimize container size for ML workloads",
+            "Configure GPU support in Docker"
+          ],
+          "skills": ["Docker for ML", "Container Optimization", "GPU Containers"],
+          "projects": [],
+          "resources": []
+        },
+        {
+          "id": "mlops-kubeflow",
+          "title": "Kubeflow",
+          "description": "Kubeflow is the ML toolkit for Kubernetes. Orchestrate end-to-end ML workflows: from data preparation through training to serving — all on K8s.",
+          "type": "tool",
+          "difficulty": "advanced",
+          "estimatedHours": 30,
+          "prerequisites": ["mlops-docker-ml"],
+          "children": [],
+          "nextTopics": ["mlops-cicd-ml"],
+          "relatedTopics": ["devops-kubernetes"],
+          "learningObjectives": [
+            "Deploy Kubeflow on Kubernetes",
+            "Build Kubeflow Pipelines with Python SDK",
+            "Use KFServing for model deployment",
+            "Run Jupyter notebooks on Kubeflow",
+            "Implement multi-tenant ML platforms"
+          ],
+          "skills": ["Kubeflow", "Kubeflow Pipelines", "KFServing"],
+          "projects": [
+            {
+              "title": "End-to-End ML Platform",
+              "description": "Deploy Kubeflow on a K8s cluster, create a pipeline that ingests data, trains a model, evaluates it, and deploys the best version automatically.",
+              "difficulty": "advanced"
+            }
+          ],
+          "resources": [
+            { "title": "Kubeflow Documentation", "url": "https://www.kubeflow.org/docs/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "mlops-cicd-ml",
+          "title": "CI/CD for ML",
+          "description": "Adapt CI/CD practices for ML: test data pipelines, validate model performance, and automate model deployment with quality gates.",
+          "type": "learning",
+          "difficulty": "advanced",
+          "estimatedHours": 20,
+          "prerequisites": ["mlops-model-serving", "mlops-mlflow"],
+          "children": [],
+          "nextTopics": ["mlops-monitoring"],
+          "relatedTopics": ["devops-github-actions", "devops-cicd-fundamentals"],
+          "learningObjectives": [
+            "Build ML-specific CI/CD pipelines",
+            "Implement model validation gates",
+            "Automate model retraining triggers",
+            "Test data pipelines and feature calculations"
+          ],
+          "skills": ["ML CI/CD", "Model Validation", "Automated Retraining"],
+          "projects": [],
+          "resources": []
+        },
+        {
+          "id": "mlops-edge-deployment",
+          "title": "Edge Deployment",
+          "description": "Deploy models to edge devices and mobile platforms using ONNX Runtime, TensorRT, or TensorFlow Lite for low-latency inference.",
+          "type": "optional",
+          "difficulty": "advanced",
+          "estimatedHours": 20,
+          "prerequisites": ["mlops-model-serving"],
+          "children": [],
+          "nextTopics": [],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Export models to ONNX format",
+            "Optimize with TensorRT for NVIDIA devices",
+            "Deploy with TensorFlow Lite on mobile",
+            "Benchmark inference performance on edge devices"
+          ],
+          "skills": ["ONNX", "TensorRT", "Edge AI", "Model Compression"],
+          "projects": [],
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "mlops-stage-6",
+      "title": "Monitoring & Governance",
+      "order": 6,
+      "difficulty": "advanced",
+      "description": "Monitor model performance in production, detect drift, ensure fairness, and maintain audit trails for ML governance.",
+      "topics": [
+        {
+          "id": "mlops-monitoring",
+          "title": "Model Monitoring",
+          "description": "Production ML models degrade over time. Monitor for data drift, concept drift, and performance degradation to know when to retrain.",
+          "type": "core",
+          "difficulty": "advanced",
+          "estimatedHours": 25,
+          "prerequisites": ["mlops-model-serving"],
+          "children": ["mlops-evidently"],
+          "nextTopics": ["mlops-governance"],
+          "relatedTopics": ["devops-prometheus", "devops-grafana", "devops-opentelemetry"],
+          "learningObjectives": [
+            "Detect data drift in feature distributions",
+            "Monitor concept drift via prediction quality",
+            "Set up performance degradation alerts",
+            "Build monitoring dashboards for ML systems",
+            "Implement automated retraining triggers"
+          ],
+          "skills": ["Model Monitoring", "Data Drift", "Concept Drift", "Alerting"],
+          "projects": [
+            {
+              "title": "ML Monitoring Dashboard",
+              "description": "Build a monitoring system that tracks model predictions, detects feature drift using statistical tests, and triggers alerts when performance degrades.",
+              "difficulty": "advanced"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "id": "mlops-evidently",
+          "title": "Evidently AI",
+          "description": "Evidently is an open-source tool for ML monitoring and testing. Generate data drift reports, model performance reports, and target drift analysis.",
+          "type": "tool",
+          "difficulty": "advanced",
+          "estimatedHours": 12,
+          "prerequisites": ["mlops-monitoring"],
+          "children": [],
+          "nextTopics": ["mlops-governance"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Generate data drift reports with Evidently",
+            "Create model performance dashboards",
+            "Implement drift detection tests in CI/CD",
+            "Set up automated monitoring pipelines"
+          ],
+          "skills": ["Evidently AI", "Drift Reports", "ML Testing"],
+          "projects": [],
+          "resources": [
+            { "title": "Evidently Documentation", "url": "https://docs.evidentlyai.com/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "mlops-governance",
+          "title": "Model Governance",
+          "description": "Implement governance practices: model cards for documentation, fairness evaluation, responsible AI principles, and comprehensive audit trails.",
+          "type": "learning",
+          "difficulty": "advanced",
+          "estimatedHours": 15,
+          "prerequisites": ["mlops-monitoring"],
+          "children": [],
+          "nextTopics": ["mlops-cost-optimization"],
+          "relatedTopics": ["devops-devsecops"],
+          "learningObjectives": [
+            "Create model cards for documentation",
+            "Evaluate model fairness across demographics",
+            "Implement responsible AI guidelines",
+            "Build audit trails for model decisions",
+            "Comply with AI regulations (EU AI Act)"
+          ],
+          "skills": ["Model Cards", "Responsible AI", "Fairness", "Audit Trails"],
+          "projects": [],
+          "resources": []
+        },
+        {
+          "id": "mlops-cost-optimization",
+          "title": "Cost Optimization",
+          "description": "ML infrastructure is expensive. Learn to optimize costs with spot instances, model compression, quantization, and efficient serving strategies.",
+          "type": "learning",
+          "difficulty": "advanced",
+          "estimatedHours": 12,
+          "prerequisites": ["mlops-monitoring"],
+          "children": [],
+          "nextTopics": ["mlops-llm-fundamentals"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Use spot/preemptible instances for training",
+            "Apply model pruning and quantization",
+            "Implement knowledge distillation",
+            "Optimize batch sizes and hardware selection"
+          ],
+          "skills": ["Cost Management", "Model Compression", "Quantization", "Spot Instances"],
+          "projects": [],
+          "resources": []
+        },
+        {
+          "id": "mlops-cert-cloud-ml",
+          "title": "Cloud ML Certification",
+          "description": "Validate your MLOps skills with a cloud provider certification: Google Professional ML Engineer, AWS ML Specialty, or Azure AI Engineer.",
+          "type": "certification",
+          "difficulty": "advanced",
+          "estimatedHours": 40,
+          "prerequisites": ["mlops-monitoring", "mlops-cloud-ml"],
+          "children": [],
+          "nextTopics": [],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Pass a cloud ML certification exam",
+            "Demonstrate production ML engineering skills"
+          ],
+          "skills": ["ML Certification", "Cloud ML"],
+          "projects": [],
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "mlops-stage-7",
+      "title": "LLMOps & GenAI",
+      "order": 7,
+      "difficulty": "advanced",
+      "description": "The cutting edge: operate Large Language Models and Generative AI systems at scale — from fine-tuning to RAG to multi-agent orchestration.",
+      "topics": [
+        {
+          "id": "mlops-llm-fundamentals",
+          "title": "LLM Fundamentals",
+          "description": "Understand transformer architectures, attention mechanisms, tokenization, and how LLMs are trained. Essential theory for any LLMOps practitioner.",
+          "type": "core",
+          "difficulty": "advanced",
+          "estimatedHours": 30,
+          "prerequisites": ["mlops-deep-learning"],
+          "children": ["mlops-fine-tuning", "mlops-prompt-engineering"],
+          "nextTopics": ["mlops-fine-tuning"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Understand transformer architecture and attention",
+            "Explain tokenization and embedding spaces",
+            "Compare different LLM architectures (GPT, LLaMA, etc.)",
+            "Understand pre-training vs fine-tuning",
+            "Navigate the Hugging Face ecosystem"
+          ],
+          "skills": ["Transformers", "Attention", "Tokenization", "Hugging Face"],
+          "projects": [],
+          "resources": [
+            { "title": "Hugging Face Documentation", "url": "https://huggingface.co/docs", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "mlops-fine-tuning",
+          "title": "LLM Fine-Tuning",
+          "description": "Adapt pre-trained LLMs to your domain with parameter-efficient methods: LoRA, QLoRA, and full fine-tuning. Train on custom datasets efficiently.",
+          "type": "learning",
+          "difficulty": "advanced",
+          "estimatedHours": 25,
+          "prerequisites": ["mlops-llm-fundamentals"],
+          "children": [],
+          "nextTopics": ["mlops-rag"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Fine-tune LLMs with LoRA and QLoRA",
+            "Prepare and format training datasets",
+            "Evaluate fine-tuned model quality",
+            "Use PEFT library for efficient fine-tuning",
+            "Compare full fine-tuning vs parameter-efficient methods"
+          ],
+          "skills": ["LoRA", "QLoRA", "PEFT", "Fine-Tuning", "Dataset Preparation"],
+          "projects": [
+            {
+              "title": "Domain-Specific LLM",
+              "description": "Fine-tune a base LLM on domain-specific data using QLoRA, evaluate against the base model, and deploy the adapted model for inference.",
+              "difficulty": "advanced"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "id": "mlops-prompt-engineering",
+          "title": "Prompt Engineering & Management",
+          "description": "Design, test, and manage prompts systematically. Use prompt templates, chain-of-thought reasoning, and prompt versioning for production LLM apps.",
+          "type": "learning",
+          "difficulty": "advanced",
+          "estimatedHours": 15,
+          "prerequisites": ["mlops-llm-fundamentals"],
+          "children": [],
+          "nextTopics": ["mlops-rag"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Write effective system and user prompts",
+            "Implement chain-of-thought and few-shot prompting",
+            "Version and manage prompts in production",
+            "A/B test prompt variations"
+          ],
+          "skills": ["Prompt Engineering", "Prompt Management", "Few-Shot Learning"],
+          "projects": [],
+          "resources": []
+        },
+        {
+          "id": "mlops-rag",
+          "title": "RAG (Retrieval-Augmented Generation)",
+          "description": "Ground LLM responses in factual data using RAG. Combine vector databases, embedding models, and retrieval pipelines with LLMs to reduce hallucinations.",
+          "type": "core",
+          "difficulty": "advanced",
+          "estimatedHours": 30,
+          "prerequisites": ["mlops-llm-fundamentals"],
+          "children": [],
+          "nextTopics": ["mlops-agent-orchestration"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Build RAG pipelines with document ingestion",
+            "Choose and configure vector databases (Pinecone, Weaviate, Chroma)",
+            "Select and deploy embedding models",
+            "Implement chunking strategies",
+            "Evaluate RAG quality with RAGAS"
+          ],
+          "skills": ["RAG", "Vector Databases", "Embeddings", "Chunking", "RAGAS"],
+          "projects": [
+            {
+              "title": "RAG Knowledge Base",
+              "description": "Build a RAG system that ingests documentation, chunks and embeds it into a vector store, and answers questions with source citations.",
+              "difficulty": "advanced"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "id": "mlops-agent-orchestration",
+          "title": "Agent Orchestration",
+          "description": "Build autonomous AI agents that can use tools, browse the web, write code, and collaborate with other agents to solve complex tasks.",
+          "type": "learning",
+          "difficulty": "advanced",
+          "estimatedHours": 25,
+          "prerequisites": ["mlops-rag"],
+          "children": [],
+          "nextTopics": ["mlops-llm-evaluation"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Build agents with LangChain and LlamaIndex",
+            "Implement tool use and function calling",
+            "Design multi-agent collaboration systems",
+            "Handle agent state management and memory",
+            "Implement human-in-the-loop oversight"
+          ],
+          "skills": ["LangChain", "LlamaIndex", "AI Agents", "Multi-Agent Systems"],
+          "projects": [
+            {
+              "title": "Multi-Agent System",
+              "description": "Build a multi-agent system where specialized agents collaborate: a researcher, a coder, and a reviewer work together to solve programming tasks.",
+              "difficulty": "advanced"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "id": "mlops-llm-evaluation",
+          "title": "LLM Evaluation",
+          "description": "Evaluate LLM outputs systematically: automated metrics (BLEU, ROUGE), LLM-as-judge, RAGAS for RAG, and red-teaming for safety.",
+          "type": "learning",
+          "difficulty": "advanced",
+          "estimatedHours": 15,
+          "prerequisites": ["mlops-rag"],
+          "children": [],
+          "nextTopics": ["mlops-llm-deployment"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Use automated evaluation metrics",
+            "Implement LLM-as-judge evaluation",
+            "Evaluate RAG systems with RAGAS",
+            "Conduct red-teaming for safety",
+            "Build evaluation datasets and benchmarks"
+          ],
+          "skills": ["LLM Evaluation", "RAGAS", "Red-Teaming", "Benchmarking"],
+          "projects": [],
+          "resources": []
+        },
+        {
+          "id": "mlops-llm-deployment",
+          "title": "LLM Deployment & Serving",
+          "description": "Deploy LLMs at scale with vLLM, Text Generation Inference (TGI), or cloud APIs. Optimize for latency, throughput, and cost.",
+          "type": "learning",
+          "difficulty": "advanced",
+          "estimatedHours": 20,
+          "prerequisites": ["mlops-llm-evaluation"],
+          "children": [],
+          "nextTopics": [],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Deploy LLMs with vLLM for high throughput",
+            "Use TGI for production LLM serving",
+            "Implement token streaming for real-time responses",
+            "Manage GPU resources and model sharding",
+            "Track token usage and inference costs"
+          ],
+          "skills": ["vLLM", "TGI", "LLM Serving", "Token Management", "Model Sharding"],
+          "projects": [
+            {
+              "title": "LLM Platform",
+              "description": "Deploy an LLM with vLLM, build a chat API with streaming, implement RAG, add usage tracking, and create a simple UI for interaction.",
+              "difficulty": "advanced"
+            }
+          ],
+          "resources": []
+        }
+      ]
+    }
+  ]
+}

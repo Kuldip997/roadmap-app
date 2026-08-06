@@ -1,0 +1,1010 @@
+{
+  "id": "devops",
+  "title": "DevOps Roadmap 2025+",
+  "description": "A comprehensive learning path for modern DevOps engineering. Covers Linux, Git, containers, CI/CD, cloud, Kubernetes, observability, security, and platform engineering.",
+  "version": "1.0.0",
+  "stages": [
+    {
+      "id": "devops-stage-1",
+      "title": "Foundations",
+      "order": 1,
+      "difficulty": "beginner",
+      "description": "Master the fundamental skills every DevOps engineer needs: Linux, networking, version control, and scripting.",
+      "topics": [
+        {
+          "id": "devops-linux-fundamentals",
+          "title": "Linux Fundamentals",
+          "description": "Linux is the backbone of modern infrastructure. Master the command line, file system, permissions, and process management to operate confidently in any server environment.",
+          "type": "core",
+          "difficulty": "beginner",
+          "estimatedHours": 40,
+          "prerequisites": [],
+          "children": ["devops-shell-scripting"],
+          "nextTopics": ["devops-networking"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Navigate the Linux file system",
+            "Manage users, groups, and permissions",
+            "Understand process management and signals",
+            "Work with package managers (apt, yum, dnf)",
+            "Configure system services with systemd"
+          ],
+          "skills": ["Linux CLI", "File System", "Permissions", "Process Management", "Package Management"],
+          "projects": [
+            {
+              "title": "Linux Server Setup",
+              "description": "Set up a Linux VM from scratch, configure SSH access, install packages, and create user accounts with proper permissions.",
+              "difficulty": "beginner"
+            }
+          ],
+          "resources": [
+            { "title": "Linux Foundation — Introduction to Linux", "url": "https://training.linuxfoundation.org/training/introduction-to-linux/", "type": "course" },
+            { "title": "Linux man pages", "url": "https://man7.org/linux/man-pages/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "devops-shell-scripting",
+          "title": "Shell Scripting (Bash)",
+          "description": "Automate repetitive tasks with Bash scripts. Learn variables, loops, conditionals, functions, and how to chain commands using pipes and redirection.",
+          "type": "learning",
+          "difficulty": "beginner",
+          "estimatedHours": 20,
+          "prerequisites": ["devops-linux-fundamentals"],
+          "children": [],
+          "nextTopics": ["devops-python"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Write Bash scripts with variables and functions",
+            "Use conditionals and loops",
+            "Process text with grep, sed, and awk",
+            "Handle pipes and redirection",
+            "Create cron jobs for automation"
+          ],
+          "skills": ["Bash", "Automation", "Text Processing", "Cron"],
+          "projects": [
+            {
+              "title": "System Monitoring Script",
+              "description": "Write a Bash script that monitors CPU, memory, and disk usage, and sends email alerts when thresholds are exceeded.",
+              "difficulty": "beginner"
+            }
+          ],
+          "resources": [
+            { "title": "Bash Reference Manual", "url": "https://www.gnu.org/software/bash/manual/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "devops-networking",
+          "title": "Networking Basics",
+          "description": "Understand how networks work — DNS resolution, TCP/IP stack, HTTP/HTTPS, firewalls, and load balancing. Essential for debugging connectivity and designing infrastructure.",
+          "type": "core",
+          "difficulty": "beginner",
+          "estimatedHours": 30,
+          "prerequisites": ["devops-linux-fundamentals"],
+          "children": [],
+          "nextTopics": ["devops-git"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Explain the OSI and TCP/IP models",
+            "Configure DNS records",
+            "Understand HTTP/HTTPS and TLS",
+            "Configure firewalls (iptables, ufw)",
+            "Explain load balancing concepts"
+          ],
+          "skills": ["DNS", "TCP/IP", "HTTP", "TLS/SSL", "Firewalls", "Load Balancing"],
+          "projects": [
+            {
+              "title": "Network Troubleshooting Lab",
+              "description": "Set up a multi-VM network and use tools like ping, traceroute, netstat, and tcpdump to diagnose connectivity issues.",
+              "difficulty": "beginner"
+            }
+          ],
+          "resources": [
+            { "title": "Computer Networking — Kurose & Ross", "url": "https://gaia.cs.umass.edu/kurose_ross/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "devops-git",
+          "title": "Git & Version Control",
+          "description": "Git is the universal version control system. Learn branching, merging, rebasing, pull requests, and collaborative workflows that every team uses.",
+          "type": "core",
+          "difficulty": "beginner",
+          "estimatedHours": 15,
+          "prerequisites": [],
+          "children": ["devops-git-workflows"],
+          "nextTopics": ["devops-python"],
+          "relatedTopics": ["mlops-dvc"],
+          "learningObjectives": [
+            "Initialize and manage Git repositories",
+            "Create branches and merge changes",
+            "Resolve merge conflicts",
+            "Write meaningful commit messages",
+            "Use pull requests for code review"
+          ],
+          "skills": ["Git", "GitHub", "Code Review", "Branching"],
+          "projects": [
+            {
+              "title": "Collaborative Git Workflow",
+              "description": "Set up a GitHub repository with branch protection rules, create feature branches, submit pull requests, and practice code reviews.",
+              "difficulty": "beginner"
+            }
+          ],
+          "resources": [
+            { "title": "Pro Git Book", "url": "https://git-scm.com/book/en/v2", "type": "documentation" },
+            { "title": "GitHub Docs", "url": "https://docs.github.com", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "devops-git-workflows",
+          "title": "Git Workflows",
+          "description": "Learn industry-standard branching strategies: GitFlow for release-based projects and trunk-based development for continuous delivery teams.",
+          "type": "learning",
+          "difficulty": "beginner",
+          "estimatedHours": 8,
+          "prerequisites": ["devops-git"],
+          "children": [],
+          "nextTopics": ["devops-cicd-fundamentals"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Compare GitFlow vs trunk-based development",
+            "Implement feature flags for safe deployments",
+            "Set up branch protection and merge policies"
+          ],
+          "skills": ["GitFlow", "Trunk-based Development", "Feature Flags"],
+          "projects": [],
+          "resources": []
+        },
+        {
+          "id": "devops-python",
+          "title": "Programming (Python)",
+          "description": "Python is the lingua franca of DevOps automation. Learn scripting, API interaction, and building CLI tools to automate infrastructure tasks.",
+          "type": "core",
+          "difficulty": "beginner",
+          "estimatedHours": 40,
+          "prerequisites": [],
+          "children": [],
+          "nextTopics": ["devops-docker"],
+          "relatedTopics": ["mlops-python-ml"],
+          "learningObjectives": [
+            "Write Python scripts for automation",
+            "Interact with REST APIs using requests",
+            "Parse JSON and YAML configurations",
+            "Build CLI tools with argparse or click",
+            "Use virtual environments and pip"
+          ],
+          "skills": ["Python", "Scripting", "REST APIs", "CLI Tools"],
+          "projects": [
+            {
+              "title": "Infrastructure Automation CLI",
+              "description": "Build a Python CLI tool that manages cloud resources (list VMs, check status, restart services) using a cloud provider's API.",
+              "difficulty": "beginner"
+            }
+          ],
+          "resources": [
+            { "title": "Python Official Docs", "url": "https://docs.python.org/3/", "type": "documentation" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devops-stage-2",
+      "title": "Containerization",
+      "order": 2,
+      "difficulty": "beginner",
+      "description": "Learn to package applications into containers for consistent, reproducible deployments across any environment.",
+      "topics": [
+        {
+          "id": "devops-docker",
+          "title": "Docker",
+          "description": "Docker revolutionized software delivery. Learn to build images, run containers, manage volumes, and compose multi-service applications.",
+          "type": "core",
+          "difficulty": "beginner",
+          "estimatedHours": 30,
+          "prerequisites": ["devops-linux-fundamentals"],
+          "children": ["devops-docker-compose", "devops-container-security"],
+          "nextTopics": ["devops-cicd-fundamentals"],
+          "relatedTopics": ["mlops-docker-ml"],
+          "learningObjectives": [
+            "Write efficient Dockerfiles with multi-stage builds",
+            "Manage images, containers, and volumes",
+            "Use Docker networking for multi-container apps",
+            "Push images to container registries",
+            "Understand container isolation and cgroups"
+          ],
+          "skills": ["Docker", "Containerization", "Dockerfile", "Container Registries"],
+          "projects": [
+            {
+              "title": "Containerize a Web Application",
+              "description": "Take a web application (Node.js or Python), write an optimized multi-stage Dockerfile, and deploy it with Docker.",
+              "difficulty": "beginner"
+            }
+          ],
+          "resources": [
+            { "title": "Docker Official Documentation", "url": "https://docs.docker.com/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "devops-docker-compose",
+          "title": "Docker Compose",
+          "description": "Define and run multi-container applications with Docker Compose. Orchestrate databases, backends, and frontends in a single YAML file.",
+          "type": "tool",
+          "difficulty": "beginner",
+          "estimatedHours": 10,
+          "prerequisites": ["devops-docker"],
+          "children": [],
+          "nextTopics": ["devops-kubernetes"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Write docker-compose.yml for multi-service apps",
+            "Configure service dependencies and health checks",
+            "Manage environment variables and secrets",
+            "Use volumes for data persistence"
+          ],
+          "skills": ["Docker Compose", "Service Orchestration", "YAML"],
+          "projects": [
+            {
+              "title": "Full-Stack Docker Compose",
+              "description": "Create a docker-compose setup with a React frontend, Node.js API, PostgreSQL database, and Redis cache.",
+              "difficulty": "beginner"
+            }
+          ],
+          "resources": [
+            { "title": "Docker Compose Docs", "url": "https://docs.docker.com/compose/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "devops-container-security",
+          "title": "Container Security",
+          "description": "Secure your containers by scanning images for vulnerabilities, using minimal base images, and following security best practices.",
+          "type": "learning",
+          "difficulty": "intermediate",
+          "estimatedHours": 12,
+          "prerequisites": ["devops-docker"],
+          "children": [],
+          "nextTopics": ["devops-devsecops"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Scan images with Trivy and Snyk",
+            "Use distroless and Alpine base images",
+            "Implement least-privilege container users",
+            "Sign and verify container images"
+          ],
+          "skills": ["Container Security", "Image Scanning", "Trivy", "Snyk"],
+          "projects": [],
+          "resources": [
+            { "title": "Trivy Documentation", "url": "https://aquasecurity.github.io/trivy/", "type": "documentation" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devops-stage-3",
+      "title": "CI/CD Pipelines",
+      "order": 3,
+      "difficulty": "intermediate",
+      "description": "Automate the path from code commit to production deployment with continuous integration and continuous delivery pipelines.",
+      "topics": [
+        {
+          "id": "devops-cicd-fundamentals",
+          "title": "CI/CD Fundamentals",
+          "description": "Understand the principles of continuous integration and continuous delivery — build, test, and deploy code automatically on every change.",
+          "type": "core",
+          "difficulty": "intermediate",
+          "estimatedHours": 15,
+          "prerequisites": ["devops-git", "devops-docker"],
+          "children": ["devops-github-actions", "devops-gitlab-ci"],
+          "nextTopics": ["devops-deployment-strategies"],
+          "relatedTopics": ["mlops-cicd-ml"],
+          "learningObjectives": [
+            "Distinguish between CI and CD",
+            "Design build → test → deploy pipelines",
+            "Implement automated testing in pipelines",
+            "Manage build artifacts and caching"
+          ],
+          "skills": ["CI/CD", "Pipeline Design", "Automated Testing"],
+          "projects": [],
+          "resources": []
+        },
+        {
+          "id": "devops-github-actions",
+          "title": "GitHub Actions",
+          "description": "GitHub Actions is the modern standard for CI/CD, deeply integrated with GitHub repositories. Build workflows with YAML, use marketplace actions, and deploy anywhere.",
+          "type": "tool",
+          "difficulty": "intermediate",
+          "estimatedHours": 20,
+          "prerequisites": ["devops-cicd-fundamentals"],
+          "children": [],
+          "nextTopics": ["devops-deployment-strategies"],
+          "relatedTopics": ["mlops-cicd-ml"],
+          "learningObjectives": [
+            "Write GitHub Actions workflow YAML files",
+            "Use matrix builds for multi-platform testing",
+            "Manage secrets and environment variables",
+            "Build and push Docker images in CI",
+            "Deploy to cloud providers from GitHub Actions"
+          ],
+          "skills": ["GitHub Actions", "YAML Workflows", "CI Automation"],
+          "projects": [
+            {
+              "title": "Complete CI/CD Pipeline",
+              "description": "Create a GitHub Actions workflow that lints, tests, builds a Docker image, pushes to GHCR, and deploys to a staging environment.",
+              "difficulty": "intermediate"
+            }
+          ],
+          "resources": [
+            { "title": "GitHub Actions Documentation", "url": "https://docs.github.com/en/actions", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "devops-gitlab-ci",
+          "title": "GitLab CI/CD",
+          "description": "GitLab CI/CD provides a fully integrated DevOps platform with built-in CI/CD pipelines, container registry, and security scanning.",
+          "type": "tool",
+          "difficulty": "intermediate",
+          "estimatedHours": 15,
+          "prerequisites": ["devops-cicd-fundamentals"],
+          "children": [],
+          "nextTopics": ["devops-deployment-strategies"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Write .gitlab-ci.yml pipelines",
+            "Configure stages, jobs, and artifacts",
+            "Use GitLab Container Registry",
+            "Implement Auto DevOps features"
+          ],
+          "skills": ["GitLab CI", "Pipeline Stages", "Auto DevOps"],
+          "projects": [],
+          "resources": [
+            { "title": "GitLab CI/CD Docs", "url": "https://docs.gitlab.com/ee/ci/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "devops-deployment-strategies",
+          "title": "Deployment Strategies",
+          "description": "Learn safe deployment patterns to minimize risk: blue-green deployments, canary releases, rolling updates, and feature flags.",
+          "type": "learning",
+          "difficulty": "intermediate",
+          "estimatedHours": 10,
+          "prerequisites": ["devops-cicd-fundamentals"],
+          "children": [],
+          "nextTopics": ["devops-cloud-fundamentals"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Implement blue-green deployments",
+            "Configure canary releases with traffic splitting",
+            "Use rolling updates for zero-downtime deploys",
+            "Implement feature flags for progressive rollouts"
+          ],
+          "skills": ["Blue-Green", "Canary", "Rolling Updates", "Feature Flags"],
+          "projects": [
+            {
+              "title": "Zero-Downtime Deployment",
+              "description": "Implement a blue-green deployment strategy for a web application using Docker containers and a reverse proxy.",
+              "difficulty": "intermediate"
+            }
+          ],
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "devops-stage-4",
+      "title": "Cloud & Infrastructure",
+      "order": 4,
+      "difficulty": "intermediate",
+      "description": "Master cloud platforms and Infrastructure as Code to provision, manage, and scale infrastructure programmatically.",
+      "topics": [
+        {
+          "id": "devops-cloud-fundamentals",
+          "title": "Cloud Platforms",
+          "description": "Understand core cloud services across AWS, Azure, and GCP. Learn compute, storage, networking, and identity management in the cloud.",
+          "type": "core",
+          "difficulty": "intermediate",
+          "estimatedHours": 50,
+          "prerequisites": ["devops-networking", "devops-linux-fundamentals"],
+          "children": [],
+          "nextTopics": ["devops-terraform"],
+          "relatedTopics": ["mlops-cloud-ml"],
+          "learningObjectives": [
+            "Navigate cloud provider consoles and CLIs",
+            "Provision compute instances (EC2, VMs, GCE)",
+            "Configure networking (VPCs, subnets, security groups)",
+            "Manage identity and access (IAM)",
+            "Use managed services (RDS, S3, Cloud Storage)"
+          ],
+          "skills": ["AWS", "Azure", "GCP", "Cloud Architecture", "IAM"],
+          "projects": [
+            {
+              "title": "Cloud Infrastructure Setup",
+              "description": "Deploy a 3-tier web application on a cloud platform with VPC, load balancer, auto-scaling group, and managed database.",
+              "difficulty": "intermediate"
+            }
+          ],
+          "resources": [
+            { "title": "AWS Documentation", "url": "https://docs.aws.amazon.com/", "type": "documentation" },
+            { "title": "Azure Documentation", "url": "https://learn.microsoft.com/en-us/azure/", "type": "documentation" },
+            { "title": "GCP Documentation", "url": "https://cloud.google.com/docs", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "devops-terraform",
+          "title": "Terraform",
+          "description": "Terraform by HashiCorp is the industry standard for Infrastructure as Code. Define cloud resources declaratively and manage state across teams.",
+          "type": "core",
+          "difficulty": "intermediate",
+          "estimatedHours": 40,
+          "prerequisites": ["devops-cloud-fundamentals"],
+          "children": [],
+          "nextTopics": ["devops-ansible", "devops-kubernetes"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Write HCL configuration for cloud resources",
+            "Manage Terraform state (remote backends)",
+            "Create reusable modules",
+            "Use workspaces for multi-environment management",
+            "Implement Terraform in CI/CD pipelines"
+          ],
+          "skills": ["Terraform", "HCL", "IaC", "State Management", "Modules"],
+          "projects": [
+            {
+              "title": "Infrastructure as Code Project",
+              "description": "Use Terraform to provision a complete cloud environment: VPC, subnets, EKS cluster, RDS database, and S3 buckets with remote state.",
+              "difficulty": "intermediate"
+            }
+          ],
+          "resources": [
+            { "title": "Terraform Documentation", "url": "https://developer.hashicorp.com/terraform/docs", "type": "documentation" },
+            { "title": "HashiCorp Learn", "url": "https://developer.hashicorp.com/terraform/tutorials", "type": "tutorial" }
+          ]
+        },
+        {
+          "id": "devops-ansible",
+          "title": "Ansible",
+          "description": "Ansible is an agentless configuration management tool. Use it to automate server provisioning, application deployment, and orchestration.",
+          "type": "tool",
+          "difficulty": "intermediate",
+          "estimatedHours": 20,
+          "prerequisites": ["devops-linux-fundamentals", "devops-python"],
+          "children": [],
+          "nextTopics": ["devops-kubernetes"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Write Ansible playbooks and roles",
+            "Manage inventory and host groups",
+            "Use Ansible Galaxy for reusable roles",
+            "Implement idempotent configurations"
+          ],
+          "skills": ["Ansible", "Configuration Management", "Playbooks", "Roles"],
+          "projects": [],
+          "resources": [
+            { "title": "Ansible Documentation", "url": "https://docs.ansible.com/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "devops-cert-terraform",
+          "title": "HashiCorp Terraform Associate",
+          "description": "Validate your Terraform skills with the official HashiCorp certification. Demonstrates proficiency in IaC concepts and Terraform workflows.",
+          "type": "certification",
+          "difficulty": "intermediate",
+          "estimatedHours": 20,
+          "prerequisites": ["devops-terraform"],
+          "children": [],
+          "nextTopics": [],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Pass the HashiCorp Terraform Associate exam",
+            "Demonstrate IaC best practices"
+          ],
+          "skills": ["Terraform Certification"],
+          "projects": [],
+          "resources": [
+            { "title": "Terraform Associate Certification", "url": "https://developer.hashicorp.com/certifications/infrastructure-automation", "type": "documentation" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devops-stage-5",
+      "title": "Container Orchestration",
+      "order": 5,
+      "difficulty": "intermediate",
+      "description": "Scale containerized applications with Kubernetes, the industry-standard orchestration platform, and adopt GitOps for declarative deployments.",
+      "topics": [
+        {
+          "id": "devops-kubernetes",
+          "title": "Kubernetes",
+          "description": "Kubernetes (K8s) is the operating system of the cloud. Learn to deploy, scale, and manage containerized applications across clusters of machines.",
+          "type": "core",
+          "difficulty": "intermediate",
+          "estimatedHours": 60,
+          "prerequisites": ["devops-docker", "devops-networking"],
+          "children": ["devops-helm", "devops-k8s-advanced"],
+          "nextTopics": ["devops-gitops"],
+          "relatedTopics": ["mlops-kubeflow"],
+          "learningObjectives": [
+            "Understand K8s architecture (control plane, nodes)",
+            "Create Pods, Deployments, and Services",
+            "Configure Namespaces and RBAC",
+            "Manage ConfigMaps and Secrets",
+            "Use kubectl for cluster management"
+          ],
+          "skills": ["Kubernetes", "kubectl", "Pods", "Deployments", "Services", "RBAC"],
+          "projects": [
+            {
+              "title": "Kubernetes Deployment",
+              "description": "Deploy a microservices application to Kubernetes with multiple services, ingress routing, and horizontal pod autoscaling.",
+              "difficulty": "intermediate"
+            }
+          ],
+          "resources": [
+            { "title": "Kubernetes Official Documentation", "url": "https://kubernetes.io/docs/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "devops-helm",
+          "title": "Helm",
+          "description": "Helm is the package manager for Kubernetes. Create, version, and share reusable application charts for consistent deployments.",
+          "type": "tool",
+          "difficulty": "intermediate",
+          "estimatedHours": 15,
+          "prerequisites": ["devops-kubernetes"],
+          "children": [],
+          "nextTopics": ["devops-gitops"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Install and manage Helm charts",
+            "Create custom Helm charts with templates",
+            "Use values files for environment configuration",
+            "Manage chart repositories"
+          ],
+          "skills": ["Helm", "Charts", "Templating"],
+          "projects": [],
+          "resources": [
+            { "title": "Helm Documentation", "url": "https://helm.sh/docs/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "devops-k8s-advanced",
+          "title": "Advanced Kubernetes",
+          "description": "Go beyond basics: StatefulSets for stateful apps, service meshes for traffic management, and advanced networking with Ingress controllers.",
+          "type": "learning",
+          "difficulty": "advanced",
+          "estimatedHours": 40,
+          "prerequisites": ["devops-kubernetes"],
+          "children": [],
+          "nextTopics": ["devops-gitops"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Deploy StatefulSets with Persistent Volumes",
+            "Configure Ingress controllers (NGINX, Traefik)",
+            "Implement service mesh (Istio or Linkerd)",
+            "Use network policies for pod-to-pod security",
+            "Manage multi-cluster setups"
+          ],
+          "skills": ["StatefulSets", "Ingress", "Service Mesh", "Istio", "Network Policies"],
+          "projects": [],
+          "resources": []
+        },
+        {
+          "id": "devops-gitops",
+          "title": "GitOps",
+          "description": "GitOps uses Git as the single source of truth for infrastructure and application state. Changes are declared in Git and automatically reconciled to the cluster.",
+          "type": "core",
+          "difficulty": "advanced",
+          "estimatedHours": 25,
+          "prerequisites": ["devops-kubernetes", "devops-git"],
+          "children": ["devops-argocd"],
+          "nextTopics": ["devops-prometheus"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Understand GitOps principles and workflows",
+            "Implement declarative infrastructure management",
+            "Set up automated drift detection and reconciliation"
+          ],
+          "skills": ["GitOps", "Declarative Infrastructure", "Drift Detection"],
+          "projects": [],
+          "resources": [
+            { "title": "OpenGitOps", "url": "https://opengitops.dev/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "devops-argocd",
+          "title": "ArgoCD",
+          "description": "ArgoCD is a CNCF graduated GitOps tool for Kubernetes. It continuously monitors Git repos and syncs the desired state to your clusters.",
+          "type": "tool",
+          "difficulty": "advanced",
+          "estimatedHours": 20,
+          "prerequisites": ["devops-gitops", "devops-kubernetes"],
+          "children": [],
+          "nextTopics": ["devops-prometheus"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Install and configure ArgoCD",
+            "Define Applications and AppProjects",
+            "Implement automated sync policies",
+            "Use ArgoCD with Helm and Kustomize",
+            "Set up multi-cluster GitOps"
+          ],
+          "skills": ["ArgoCD", "GitOps", "Continuous Delivery"],
+          "projects": [
+            {
+              "title": "GitOps Pipeline",
+              "description": "Set up a complete GitOps workflow: CI builds Docker images, pushes to registry, updates manifests in Git, and ArgoCD auto-deploys to Kubernetes.",
+              "difficulty": "advanced"
+            }
+          ],
+          "resources": [
+            { "title": "ArgoCD Documentation", "url": "https://argo-cd.readthedocs.io/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "devops-cert-cka",
+          "title": "CKA Certification",
+          "description": "The Certified Kubernetes Administrator (CKA) exam validates your ability to install, configure, and manage Kubernetes clusters in production.",
+          "type": "certification",
+          "difficulty": "advanced",
+          "estimatedHours": 40,
+          "prerequisites": ["devops-kubernetes", "devops-k8s-advanced"],
+          "children": [],
+          "nextTopics": [],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Pass the CKA exam",
+            "Demonstrate production Kubernetes skills"
+          ],
+          "skills": ["CKA Certification"],
+          "projects": [],
+          "resources": [
+            { "title": "CKA Exam", "url": "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/", "type": "documentation" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devops-stage-6",
+      "title": "Observability",
+      "order": 6,
+      "difficulty": "advanced",
+      "description": "Gain visibility into your systems with metrics, logs, and traces. Detect issues before users do.",
+      "topics": [
+        {
+          "id": "devops-prometheus",
+          "title": "Prometheus",
+          "description": "Prometheus is the CNCF graduated standard for metrics collection and alerting. Scrape metrics from services, store time-series data, and define alert rules.",
+          "type": "core",
+          "difficulty": "advanced",
+          "estimatedHours": 25,
+          "prerequisites": ["devops-kubernetes"],
+          "children": [],
+          "nextTopics": ["devops-grafana"],
+          "relatedTopics": ["mlops-monitoring"],
+          "learningObjectives": [
+            "Install Prometheus in Kubernetes",
+            "Configure scrape targets and service discovery",
+            "Write PromQL queries",
+            "Define alerting rules and alert routing",
+            "Understand metric types (counters, gauges, histograms)"
+          ],
+          "skills": ["Prometheus", "PromQL", "Metrics", "Alerting"],
+          "projects": [],
+          "resources": [
+            { "title": "Prometheus Documentation", "url": "https://prometheus.io/docs/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "devops-grafana",
+          "title": "Grafana",
+          "description": "Grafana is the leading visualization platform. Build dashboards that display metrics from Prometheus, Loki, and other data sources.",
+          "type": "tool",
+          "difficulty": "advanced",
+          "estimatedHours": 15,
+          "prerequisites": ["devops-prometheus"],
+          "children": [],
+          "nextTopics": ["devops-logging"],
+          "relatedTopics": ["mlops-monitoring"],
+          "learningObjectives": [
+            "Create dashboards with panels and variables",
+            "Connect multiple data sources",
+            "Build alerting rules in Grafana",
+            "Share and export dashboards"
+          ],
+          "skills": ["Grafana", "Dashboards", "Data Visualization"],
+          "projects": [
+            {
+              "title": "Observability Dashboard",
+              "description": "Build a comprehensive Grafana dashboard that monitors a Kubernetes cluster: node metrics, pod resources, and application-level KPIs.",
+              "difficulty": "advanced"
+            }
+          ],
+          "resources": [
+            { "title": "Grafana Documentation", "url": "https://grafana.com/docs/grafana/latest/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "devops-logging",
+          "title": "Logging (ELK / Loki)",
+          "description": "Centralize and search application logs. Learn the ELK stack (Elasticsearch, Logstash, Kibana) or the cloud-native Loki + Grafana approach.",
+          "type": "learning",
+          "difficulty": "advanced",
+          "estimatedHours": 20,
+          "prerequisites": ["devops-kubernetes"],
+          "children": [],
+          "nextTopics": ["devops-opentelemetry"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Deploy centralized logging in Kubernetes",
+            "Configure log aggregation and parsing",
+            "Build log search and analysis dashboards",
+            "Implement structured logging best practices"
+          ],
+          "skills": ["ELK Stack", "Loki", "Log Aggregation", "Structured Logging"],
+          "projects": [],
+          "resources": []
+        },
+        {
+          "id": "devops-opentelemetry",
+          "title": "OpenTelemetry",
+          "description": "OpenTelemetry (OTel) is the CNCF standard for observability instrumentation. Collect traces, metrics, and logs with a single, vendor-neutral SDK.",
+          "type": "core",
+          "difficulty": "advanced",
+          "estimatedHours": 20,
+          "prerequisites": ["devops-prometheus"],
+          "children": [],
+          "nextTopics": ["devops-devsecops"],
+          "relatedTopics": ["mlops-monitoring"],
+          "learningObjectives": [
+            "Instrument applications with OTel SDKs",
+            "Configure OTel Collector for data routing",
+            "Correlate traces, metrics, and logs",
+            "Export telemetry to multiple backends"
+          ],
+          "skills": ["OpenTelemetry", "Distributed Tracing", "Instrumentation"],
+          "projects": [],
+          "resources": [
+            { "title": "OpenTelemetry Documentation", "url": "https://opentelemetry.io/docs/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "devops-note-observability",
+          "title": "Observability vs Monitoring",
+          "description": "Monitoring tells you when something is wrong. Observability lets you understand why. Modern systems need both — metrics for alerting, traces for debugging, logs for context.",
+          "type": "note",
+          "difficulty": "advanced",
+          "estimatedHours": 2,
+          "prerequisites": [],
+          "children": [],
+          "nextTopics": [],
+          "relatedTopics": [],
+          "learningObjectives": [],
+          "skills": [],
+          "projects": [],
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "devops-stage-7",
+      "title": "Security & Compliance",
+      "order": 7,
+      "difficulty": "advanced",
+      "description": "Shift security left. Integrate security into every phase of the software delivery lifecycle.",
+      "topics": [
+        {
+          "id": "devops-devsecops",
+          "title": "DevSecOps Principles",
+          "description": "DevSecOps integrates security into the DevOps pipeline. Automate security testing, enforce policies, and build a security-first culture.",
+          "type": "core",
+          "difficulty": "advanced",
+          "estimatedHours": 15,
+          "prerequisites": ["devops-cicd-fundamentals"],
+          "children": ["devops-vault", "devops-policy-as-code", "devops-supply-chain"],
+          "nextTopics": ["devops-vault"],
+          "relatedTopics": ["mlops-governance"],
+          "learningObjectives": [
+            "Integrate SAST/DAST in CI/CD pipelines",
+            "Implement shift-left security practices",
+            "Automate compliance checks",
+            "Build security gates in deployment pipelines"
+          ],
+          "skills": ["DevSecOps", "SAST", "DAST", "Security Automation"],
+          "projects": [],
+          "resources": []
+        },
+        {
+          "id": "devops-vault",
+          "title": "HashiCorp Vault",
+          "description": "Vault manages secrets, encryption keys, and certificates. Centralize secret management and eliminate hardcoded credentials.",
+          "type": "tool",
+          "difficulty": "advanced",
+          "estimatedHours": 20,
+          "prerequisites": ["devops-devsecops"],
+          "children": [],
+          "nextTopics": ["devops-policy-as-code"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Install and configure Vault",
+            "Store and retrieve secrets",
+            "Implement dynamic secrets for databases",
+            "Integrate Vault with Kubernetes"
+          ],
+          "skills": ["HashiCorp Vault", "Secrets Management", "Dynamic Secrets"],
+          "projects": [],
+          "resources": [
+            { "title": "Vault Documentation", "url": "https://developer.hashicorp.com/vault/docs", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "devops-policy-as-code",
+          "title": "Policy as Code",
+          "description": "Enforce organizational policies automatically using OPA (Open Policy Agent) or Kyverno. Prevent misconfigurations before they reach production.",
+          "type": "learning",
+          "difficulty": "advanced",
+          "estimatedHours": 15,
+          "prerequisites": ["devops-devsecops", "devops-kubernetes"],
+          "children": [],
+          "nextTopics": ["devops-supply-chain"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Write OPA Rego policies",
+            "Implement Kyverno policies for Kubernetes",
+            "Enforce pod security standards",
+            "Audit and report policy violations"
+          ],
+          "skills": ["OPA", "Kyverno", "Rego", "Policy Enforcement"],
+          "projects": [],
+          "resources": []
+        },
+        {
+          "id": "devops-supply-chain",
+          "title": "Supply Chain Security",
+          "description": "Secure your software supply chain with code signing, SBOMs, and provenance verification. Protect against dependency attacks and tampering.",
+          "type": "learning",
+          "difficulty": "advanced",
+          "estimatedHours": 12,
+          "prerequisites": ["devops-devsecops"],
+          "children": [],
+          "nextTopics": ["devops-runtime-security"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Generate and validate SBOMs",
+            "Sign artifacts with Sigstore/Cosign",
+            "Verify provenance of dependencies",
+            "Implement dependency scanning in CI"
+          ],
+          "skills": ["SBOM", "Sigstore", "Supply Chain Security", "Cosign"],
+          "projects": [],
+          "resources": []
+        },
+        {
+          "id": "devops-runtime-security",
+          "title": "Runtime Security (Falco)",
+          "description": "Falco is a CNCF graduated tool that monitors runtime behavior of containers and hosts, detecting threats and anomalies in real-time.",
+          "type": "tool",
+          "difficulty": "advanced",
+          "estimatedHours": 15,
+          "prerequisites": ["devops-kubernetes", "devops-devsecops"],
+          "children": [],
+          "nextTopics": ["devops-platform-engineering"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Install Falco in Kubernetes",
+            "Write custom detection rules",
+            "Integrate Falco alerts with incident response",
+            "Monitor container runtime behavior"
+          ],
+          "skills": ["Falco", "Runtime Security", "Threat Detection"],
+          "projects": [
+            {
+              "title": "Security Pipeline",
+              "description": "Build an end-to-end secure pipeline: image scanning in CI, Vault for secrets, OPA policies in K8s, and Falco for runtime monitoring.",
+              "difficulty": "advanced"
+            }
+          ],
+          "resources": [
+            { "title": "Falco Documentation", "url": "https://falco.org/docs/", "type": "documentation" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devops-stage-8",
+      "title": "Platform Engineering",
+      "order": 8,
+      "difficulty": "advanced",
+      "description": "The future of DevOps: build internal developer platforms that abstract infrastructure complexity and accelerate engineering teams.",
+      "topics": [
+        {
+          "id": "devops-platform-engineering",
+          "title": "Platform Engineering",
+          "description": "Platform engineering creates golden paths for developers — self-service infrastructure, standardized tooling, and reduced cognitive load for engineering teams.",
+          "type": "core",
+          "difficulty": "advanced",
+          "estimatedHours": 20,
+          "prerequisites": ["devops-kubernetes", "devops-terraform", "devops-gitops"],
+          "children": ["devops-backstage", "devops-idp"],
+          "nextTopics": ["devops-backstage"],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Understand platform engineering principles",
+            "Design developer self-service workflows",
+            "Build internal developer platforms (IDPs)",
+            "Measure platform adoption and developer experience"
+          ],
+          "skills": ["Platform Engineering", "Developer Experience", "IDPs"],
+          "projects": [],
+          "resources": []
+        },
+        {
+          "id": "devops-backstage",
+          "title": "Backstage",
+          "description": "Backstage is a CNCF incubating project for building developer portals. Create a unified developer experience with service catalogs, templates, and docs.",
+          "type": "tool",
+          "difficulty": "advanced",
+          "estimatedHours": 25,
+          "prerequisites": ["devops-platform-engineering"],
+          "children": [],
+          "nextTopics": [],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Deploy and configure Backstage",
+            "Build software catalog entries",
+            "Create scaffolding templates",
+            "Integrate with CI/CD and cloud providers"
+          ],
+          "skills": ["Backstage", "Developer Portal", "Software Catalog"],
+          "projects": [],
+          "resources": [
+            { "title": "Backstage Documentation", "url": "https://backstage.io/docs/", "type": "documentation" }
+          ]
+        },
+        {
+          "id": "devops-idp",
+          "title": "Internal Developer Platforms",
+          "description": "IDPs are the culmination of platform engineering — a self-service layer that lets developers provision infrastructure, deploy apps, and manage environments without tickets.",
+          "type": "learning",
+          "difficulty": "advanced",
+          "estimatedHours": 15,
+          "prerequisites": ["devops-platform-engineering"],
+          "children": [],
+          "nextTopics": [],
+          "relatedTopics": [],
+          "learningObjectives": [
+            "Design IDP architecture",
+            "Implement self-service infrastructure provisioning",
+            "Create golden paths for common workflows",
+            "Build developer experience metrics"
+          ],
+          "skills": ["IDP Design", "Self-Service", "Golden Paths"],
+          "projects": [
+            {
+              "title": "Developer Platform MVP",
+              "description": "Build a simple IDP that lets developers create new services from templates, deploy to Kubernetes, and view service health — all through a single UI.",
+              "difficulty": "advanced"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "id": "devops-optional-aiops",
+          "title": "AIOps",
+          "description": "AIOps applies AI/ML to IT operations — anomaly detection, predictive alerting, automated incident response, and intelligent capacity planning.",
+          "type": "optional",
+          "difficulty": "advanced",
+          "estimatedHours": 20,
+          "prerequisites": ["devops-prometheus", "devops-platform-engineering"],
+          "children": [],
+          "nextTopics": [],
+          "relatedTopics": ["mlops-monitoring"],
+          "learningObjectives": [
+            "Understand AIOps use cases",
+            "Implement anomaly detection on metrics",
+            "Set up predictive alerting",
+            "Explore self-healing infrastructure patterns"
+          ],
+          "skills": ["AIOps", "Anomaly Detection", "Predictive Operations"],
+          "projects": [],
+          "resources": []
+        }
+      ]
+    }
+  ]
+}
