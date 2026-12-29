@@ -34,3 +34,14 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+# Assessment
+
+## 1. AWS EC2 Instance Configuration
+<img width="1920" height="1080" alt="Screenshot (32)" src="https://github.com/user-attachments/assets/a649de55-5713-406a-b068-7b7c0fa73cc4" />
+
+
+## 2. AWS RDS Database Connection
+<img width="1600" height="677" alt="Screenshot (33)" src="https://github.com/user-attachments/assets/bc1b28fe-33ff-4cbb-97b4-c78336501347" />
+
